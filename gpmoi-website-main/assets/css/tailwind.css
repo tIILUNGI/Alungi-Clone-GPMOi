@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-semibold text-gpmo-dark dark:text-white;
+  }
+
+  body {
+    @apply bg-white text-slate-900 antialiased dark:bg-gpmo-night dark:text-slate-100;
+  }
+
+  a {
+    @apply text-gpmo-green underline-offset-4 transition-colors duration-200 dark:text-gpmo-green/90;
+  }
+
+  a:hover,
+  a:focus {
+    @apply text-gpmo-purple dark:text-gpmo-green;
+  }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image: linear-gradient(to right, rgba(112, 48, 160, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(112, 48, 160, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}

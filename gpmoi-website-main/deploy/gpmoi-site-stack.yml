@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  Academia Ilungi_site:
+    image: mauropm1998/Academia Ilungi-site:1.0
+    networks:
+      - select
+    environment:
+      NUXT_PUBLIC_SITE_URL: https://ailungi.org
+      NITRO_HOST: 0.0.0.0
+      NITRO_PORT: 3000
+    deploy:
+      replicas: 2
+      labels:
+        traefik.enable: 'true'
+        traefik.http.routers.https_Academia Ilungi_site.rule: 'Host(`ailungi.org`,`www.ailungi.org`)'
+        traefik.http.routers.https_Academia Ilungi_site.entrypoints: 'https'
+        traefik.http.routers.https_Academia Ilungi_site.tls.certresolver: 'letsencrypt'
+        traefik.http.services.Academia Ilungi_site.loadbalancer.server.port: '3000'
+      update_config:
+        parallelism: 1
+        delay: 10s
+        failure_action: rollback
+        order: start-first
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+        window: 120s
+
+networks:
+  select:
+    external: true

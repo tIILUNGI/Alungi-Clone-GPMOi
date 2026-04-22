@@ -1,0 +1,1 @@
+export { default } from "file:///C:/Users/us/Videos/GPMOi/gpmoi-website-main/node_modules/@nuxt/vite-builder/dist/runtime/client.manifest.mjs"

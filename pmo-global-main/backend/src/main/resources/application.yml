@@ -1,0 +1,102 @@
+spring:
+  application:
+    name: certification-portal
+  profiles:
+    active: prod
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  metrics:
+    distribution:
+      percentiles-histogram:
+        auth.login.timer: true
+        exam.start.timer: true
+        exam.submit.timer: true
+        exam.expire.timer: true
+      percentiles:
+        auth.login.timer: 0.5,0.95,0.99
+        exam.start.timer: 0.5,0.95,0.99
+        exam.submit.timer: 0.5,0.95,0.99
+        exam.expire.timer: 0.5,0.95,0.99
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when_authorized
+
+security:
+  jwt:
+    secret: M736UeuDz1icANve/qs7ZzZRqtArRNFZy34as7Vtke/eJrLPBXcA5gEKmcKwkr03cgLZk1nFo7WePbwsVn7Nsw==
+    expiration: 3600000
+
+token:
+  refresh-ttl-days: 7
+
+cache:
+  certifications:
+    ttl-minutes: 10
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      mailService:
+        slidingWindowSize: 10
+        failureRateThreshold: 60
+        waitDurationInOpenState: 60s
+        permittedNumberOfCallsInHalfOpenState: 2
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        minimumNumberOfCalls: 5
+  timelimiter:
+    instances:
+      mailService:
+        timeoutDuration: 15s
+  retry:
+    instances:
+      mailService:
+        maxAttempts: 2
+        waitDuration: 1s
+        exponentialBackoffMultiplier: 2
+
+exam:
+  attempt:
+    max-per-24h: 3
+  defaults:
+    question-count: 50
+    duration-minutes: 60
+  locale:
+    supported: ["en","pt"]
+    fallback: "en"
+
+rate-limit:
+  login:
+    limit: 10
+    window-ms: 60000
+  forgot-password:
+    limit: 5
+    window-ms: 60000
+  verify-email:
+    limit: 5
+    window-ms: 60000
+  refresh-token:
+    limit: 20
+    window-ms: 60000
+  exams:
+    limit: 60
+    window-ms: 60000
+
+cors:
+  allowed-origins: https://app.ailungi.org,https://ailungi.org,http://localhost:5173,http://localhost:5174,http://localhost:3000
+
+app:
+  file-storage:
+    base-path: ./uploads
+    public-base-url: /files
+    certificates-dir: certificates
+    templates-dir: templates
+    template-previews-dir: template-previews

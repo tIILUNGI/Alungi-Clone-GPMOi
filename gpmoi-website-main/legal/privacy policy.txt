@@ -1,0 +1,38 @@
+Privacy Policy
+
+1. Data Collection
+We collect personal information when you register for certifications, create a member account, or participate in surveys. Data may include:
+•	Full name, email, contact number.
+•	Country and organization.
+•	Exam performance and certification history.
+•	Payment and transaction details (securely processed via third-party gateways).
+2. Use of Information
+Your data is used to:
+•	Administer certification and membership services.
+•	Issue credentials and maintain verification records.
+•	Communicate updates, events, and policy changes.
+•	Improve Academia Ilungi programs and digital experience.
+3. Legal Basis for Processing
+We process data under:
+•	Contractual necessity (exam registration and certification).
+•	Legitimate interest (member management and fraud prevention).
+•	Consent (marketing communications).
+4. Data Storage and Retention
+All data is securely stored in encrypted systems and retained for the certification validity period + 3 years for verification compliance.
+5. Data Sharing
+Academia Ilungi may share limited information with:
+•	Accredited training partners (ATEPs).
+•	Exam proctors and verifiers.
+•	Regulatory or accreditation bodies (if required).
+We never sell or rent user data.
+6. Data Rights (GDPR Compliance)
+You may request at any time to:
+•	Access, correct, or delete your personal data.
+•	Withdraw marketing consent.
+•	File a complaint with your national data authority.
+7. Cookies and Analytics
+We use cookies and analytics tools (Google Analytics, HubSpot) to improve site performance. You may disable cookies in your browser settings.
+8. Data Security
+We employ encryption (SSL/TLS), access control, and continuous monitoring to prevent unauthorized access.
+9. Contact
+privacy@ailungi.org

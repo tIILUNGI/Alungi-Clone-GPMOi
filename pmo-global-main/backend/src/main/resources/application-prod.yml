@@ -1,0 +1,64 @@
+spring:
+  datasource:
+    url: jdbc:mariadb://db_Academia Ilungi:3306/Academia Ilungi?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&createDatabaseIfNotExist=true
+    username: Academia Ilungi
+    password: "Academia Ilungi@2025$$"
+    driver-class-name: org.mariadb.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        "[format_sql]": true
+    database-platform: org.hibernate.dialect.MariaDBDialect
+
+  servlet:
+    multipart:
+      max-file-size: 500MB
+      max-request-size: 500MB
+      enabled: true
+
+  mail:
+    host: smtpout.secureserver.net
+    port: 465
+    username: general@ailungi.org
+    password: Angola_2020!
+    protocol: smtps
+    properties:
+      "[mail.smtp.auth]": true
+      "[mail.smtp.ssl.enable]": true
+      "[mail.smtp.starttls.enable]": false
+      "[mail.smtp.connectiontimeout]": 10000
+      "[mail.smtp.timeout]": 10000
+      "[mail.smtp.writetimeout]": 10000
+      "[mail.smtp.ssl.protocols]": "TLSv1.2 TLSv1.3"
+      "[mail.smtp.ssl.ciphersuites]": "TLS_AES_128_GCM_SHA256 TLS_AES_256_GCM_SHA384"
+      "[mail.smtp.ehlo]": true
+      "[mail.smtp.localhost]": "api.ailungi.org"
+
+server:
+  port: 8080
+
+app:
+  frontend:
+    url: https://app.ailungi.org
+    compression: gzip
+  resource:
+    attributes: service.name=certification-portal
+  upload:
+    avatar-dir: /app/data/avatars
+    base-url: https://api.ailungi.org
+  file-storage:
+    base-path: /app/data
+    public-base-url: https://api.ailungi.org/files
+    certificates-dir: certificates
+    templates-dir: templates
+    template-previews-dir: template-previews
+
+payment:
+  stripe:
+    api-key: sk_test_placeholder_for_production
+    webhook-secret: whsec_placeholder_for_production
+    success-url: https://app.ailungi.org/payment/success
+    cancel-url: https://app.ailungi.org/payment/cancel

@@ -1,0 +1,13 @@
+.nuxt
+.output
+node_modules
+npm-debug.log
+yarn-error.log
+.pnpm-store
+.DS_Store
+.git
+.gitignore
+.vscode
+.idea
+*.local
+.env

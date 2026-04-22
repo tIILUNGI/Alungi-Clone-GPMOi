@@ -1,0 +1,124 @@
+package com.example.portal.learning.service;
+
+import com.example.portal.learning.dto.LearningInquiryResponse;
+import com.example.portal.learning.dto.LearningProgrammeRequest;
+import com.example.portal.learning.dto.LearningSessionRequest;
+import com.example.portal.mail.MailService;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
+import org.springframework.web.util.HtmlUtils;
+
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+@Service
+@RequiredArgsConstructor
+@Slf4j
+public class LearningInquiryService {
+
+    private static final String DESTINATION_EMAIL = "general@gpmoi.org";
+    private static final DateTimeFormatter TIMESTAMP_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss z");
+
+    private final MailService mailService;
+
+    public LearningInquiryResponse handleSessionRequest(LearningSessionRequest request) {
+        Map<String, String> fieldMap = new LinkedHashMap<>();
+        fieldMap.put("Full name", request.fullName());
+        fieldMap.put("Email", request.email());
+        fieldMap.put("Phone", request.phone());
+        fieldMap.put("Country", request.country());
+        fieldMap.put("Residence", request.residence());
+        fieldMap.put("Years of experience", request.yearsOfExperience());
+        fieldMap.put("Company", request.company());
+        fieldMap.put("Industry", request.industry());
+        fieldMap.put("Seniority level", request.seniorityLevel());
+        fieldMap.put("Certification of interest", request.certificationOfInterest());
+
+        String subject = String.format("Training Sessions Inquiry - %s", safeSubjectName(request.fullName()));
+    String body = buildSimpleHtmlEmail(
+        "Training Sessions Information Request",
+        "A new training sessions information request was submitted via the website.",
+                fieldMap
+        );
+
+        mailService.sendHtml(DESTINATION_EMAIL, subject, body);
+        log.info("learning.inquiry.session.sent email={} subject={}", DESTINATION_EMAIL, subject);
+        return new LearningInquiryResponse(true);
+    }
+
+    public LearningInquiryResponse handleProgrammeRequest(LearningProgrammeRequest request) {
+        Map<String, String> fieldMap = new LinkedHashMap<>();
+        fieldMap.put("Full name", request.fullName());
+        fieldMap.put("Email", request.email());
+        fieldMap.put("Phone", request.phone());
+        fieldMap.put("Country", request.country());
+        fieldMap.put("Residence", request.residence());
+        fieldMap.put("Years of experience", request.yearsOfExperience());
+        fieldMap.put("Company", request.company());
+        fieldMap.put("Industry", request.industry());
+        fieldMap.put("Seniority level", request.seniorityLevel());
+
+        String subject = String.format("Postgraduate Programmes Inquiry - %s", safeSubjectName(request.fullName()));
+    String body = buildSimpleHtmlEmail(
+        "Postgraduate Programmes Information Request",
+        "A new postgraduate programmes information request was submitted via the website.",
+                fieldMap
+        );
+
+        mailService.sendHtml(DESTINATION_EMAIL, subject, body);
+        log.info("learning.inquiry.programme.sent email={} subject={}", DESTINATION_EMAIL, subject);
+        return new LearningInquiryResponse(true);
+    }
+
+    private String safeSubjectName(String name) {
+        String cleaned = StringUtils.hasText(name) ? name.trim() : "Prospect";
+        return cleaned.length() > 80 ? cleaned.substring(0, 80) : cleaned;
+    }
+
+    private String buildSimpleHtmlEmail(String title, String intro, Map<String, String> fields) {
+        StringBuilder items = new StringBuilder();
+        fields.forEach((label, value) -> items.append(buildListItem(label, value)));
+
+        String submittedAt = TIMESTAMP_FORMATTER.format(ZonedDateTime.now(ZoneId.of("UTC")));
+
+        return """
+<!DOCTYPE html>
+<html lang=\"en\">
+<head>
+    <meta charset=\"UTF-8\" />
+    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />
+    <title>Learning Inquiry</title>
+</head>
+<body style=\"margin:0;padding:20px;background-color:#f3f4f6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#111827;\">
+    <div style=\"max-width:560px;margin:0 auto;background-color:#ffffff;border-radius:10px;padding:24px;box-shadow:0 4px 12px rgba(15,23,42,0.08);\">
+        <h2 style=\"margin-top:0;font-size:18px;font-weight:600;\">%s</h2>
+        <p style=\"margin-bottom:16px;font-size:14px;line-height:1.5;\">%s</p>
+        <ul style=\"margin:0 0 16px;padding-left:18px;font-size:14px;line-height:1.6;\">
+            %s
+        </ul>
+        <p style=\"margin:0;font-size:12px;color:#6b7280;\">Submitted at: %s (UTC)</p>
+        <p style=\"margin:4px 0 0;font-size:12px;color:#9ca3af;\">Automatically generated by the Global PMO Institute portal.</p>
+    </div>
+</body>
+</html>
+""".formatted(
+                HtmlUtils.htmlEscape(title),
+                HtmlUtils.htmlEscape(intro),
+                items.toString(),
+                HtmlUtils.htmlEscape(submittedAt)
+        );
+    }
+
+    private String buildListItem(String label, String rawValue) {
+        String safeLabel = HtmlUtils.htmlEscape(label);
+        String safeValue = HtmlUtils.htmlEscape(StringUtils.hasText(rawValue) ? rawValue.trim() : "Not provided");
+        return """
+<li><strong>%s:</strong> %s</li>
+""".formatted(safeLabel, safeValue);
+    }
+}

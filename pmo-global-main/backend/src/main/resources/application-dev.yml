@@ -1,0 +1,52 @@
+spring:
+  datasource:
+    url: jdbc:mariadb://localhost:3306/portal?createDatabaseIfNotExist=true&serverTimezone=UTC
+    username: root
+    password: firewall
+    driver-class-name: org.mariadb.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MariaDBDialect
+        show_sql: false
+        format_sql: true
+    open-in-view: false
+
+  # File upload configuration
+  servlet:
+    multipart:
+      max-file-size: 500MB
+      max-request-size: 500MB
+      enabled: true
+
+  mail:
+    host: localhost
+    port: 1025
+    username: 
+    password: 
+    properties:
+      "[mail.smtp.trust]": "*"
+      "[mail.smtp.auth]": false
+      "[mail.smtp.starttls.enable]": false
+      "[mail.smtp.connection-timeout]": 5000
+      "[mail.smtp.timeout]": 5000
+      "[mail.smtp.write-timeout]": 5000
+      "[mail.smtp.ssl.trust]": "*"
+
+app:
+  frontend:
+    url: http://localhost:5173
+  upload:
+    avatar-dir: uploads/avatars
+    base-url: http://localhost:8080
+  file-storage:
+    base-path: ./uploads
+    public-base-url: http://localhost:8080/files
+    certificates-dir: certificates
+    templates-dir: templates
+    template-previews-dir: template-previews
+  mail:
+    enabled: true
+

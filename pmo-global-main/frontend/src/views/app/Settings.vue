@@ -1,0 +1,2 @@
+<template><div class="max-w-3xl mx-auto px-6 py-10"><h1 class="text-2xl font-semibold mb-6">Settings</h1><p class="text-sm text-zinc-500">Placeholder settings.</p></div></template>
+<script setup></script>

@@ -1,0 +1,1 @@
+{"id":"dev","timestamp":1776891412558,"matcher":{"static":{"/login":{"redirect":"https://app.ailungi.org/auth/sign-in"},"/register":{"redirect":"https://app.ailungi.org/auth/register"}},"wildcard":{},"dynamic":{}},"prerendered":[]}
